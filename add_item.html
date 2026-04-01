@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Report Lost / Found Item</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #141e30, #243b55);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .form-box {
+            background: white;
+            padding: 40px;
+            width: 420px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #243b55;
+        }
+
+        label {
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: #0072ff;
+            outline: none;
+            box-shadow: 0 0 5px rgba(0,114,255,0.5);
+        }
+
+        input[type="file"] {
+            padding: 5px;
+            background: #f4f4f4;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .back-link a {
+            text-decoration: none;
+            color: #243b55;
+            font-size: 14px;
+        }
+
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Image preview styling */
+        #preview {
+            display: block;
+            margin: 15px auto;
+            max-width: 100%;
+            max-height: 250px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            object-fit: contain; /* Ensures full image is visible */
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="form-box">
+    <h2>📦 Report Lost / Found Item</h2>
+
+    <form action="/add_item" method="POST" enctype="multipart/form-data">
+        <label>📝 Item Title</label>
+        <input type="text" name="title" required>
+
+        <label>📄 Description</label>
+        <input type="text" name="description" required>
+
+        <label>🏷 Category</label>
+        <input type="text" name="category" required>
+
+        <label>📍 Location</label>
+        <input type="text" name="location" required>
+
+        <label>📌 Status</label>
+        <select name="status" required>
+            <option value="">Select Status</option>
+            <option value="Lost">Lost</option>
+            <option value="Found">Found</option>
+        </select>
+
+        <label>📅 Date</label>
+        <input type="date" name="date" required>
+
+        <label>🖼 Upload Image</label>
+        <input type="file" name="image" accept="image/*" onchange="previewImage(event)" required>
+
+        <!-- Image preview -->
+        <img id="preview" src="#" alt="Image Preview" style="display:none;">
+
+        <button type="submit">Submit Item</button>
+    </form>
+
+    <div class="back-link">
+        <a href="/dashboard">⬅ Back to Dashboard</a>
+    </div>
+</div>
+
+<script>
+    function previewImage(event) {
+        const preview = document.getElementById('preview');
+        preview.src = URL.createObjectURL(event.target.files[0]);
+        preview.style.display = 'block';
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard - Lost & Found</title>
+
+<style>
+
+body{
+margin:0;
+font-family:'Segoe UI';
+background:#f4f6f9;
+}
+
+h1{
+text-align:center;
+padding:20px;
+color:#243b55;
+}
+
+.cards-container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+padding:20px;
+}
+
+.card{
+background:white;
+width:280px;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+
+.card img{
+width:100%;
+max-height:200px;
+object-fit:contain;
+background:#f0f0f0;
+}
+
+.card-body{
+padding:15px;
+}
+
+.status{
+font-weight:bold;
+padding:5px 10px;
+border-radius:12px;
+color:white;
+display:inline-block;
+margin-top:10px;
+}
+
+.status.Lost{
+background:#e74c3c;
+}
+
+.status.Found{
+background:#2ecc71;
+}
+
+.status.Claimed{
+background:#f39c12;
+}
+
+.add-btn{
+display:block;
+width:200px;
+margin:20px auto;
+padding:12px;
+text-align:center;
+background:#0072ff;
+color:white;
+text-decoration:none;
+border-radius:25px;
+}
+
+.claim-btn{
+display:inline-block;
+margin-top:10px;
+padding:8px 15px;
+background:#ff9800;
+color:white;
+text-decoration:none;
+border-radius:15px;
+}
+
+.top-buttons{
+text-align:center;
+margin-bottom:20px;
+}
+
+.top-buttons a{
+padding:10px 15px;
+margin:5px;
+background:#0072ff;
+color:white;
+text-decoration:none;
+border-radius:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>📦 Lost & Found Dashboard</h1>
+
+<!-- 🔍 SEARCH -->
+<div style="text-align:center;margin-bottom:20px;">
+<form action="/search" method="GET">
+<input type="text" name="keyword" placeholder="Search item">
+<button type="submit">Search</button>
+</form>
+</div>
+
+<!-- 🔘 BUTTONS -->
+<div class="top-buttons">
+<a href="/dashboard">All Items</a>
+<a href="/my_items">My Items</a>
+</div>
+
+<!-- ➕ ADD ITEM -->
+<a href="/add_lost_item" class="add-btn">➕ Add Lost Item</a>
+
+<!-- 📦 ITEMS -->
+<div class="cards-container">
+
+{% for item in items %}
+
+<div class="card">
+
+<!-- IMAGE -->
+{% if item[7] %}
+<img src="{{ url_for('static', filename='uploads/' + item[7]) }}">
+{% endif %}
+
+<div class="card-body">
+
+<h3>{{ item[1] }}</h3>
+
+<p>{{ item[2] }}</p>
+
+<p><b>Category:</b> {{ item[3] }}</p>
+
+<p><b>Location:</b> {{ item[4] }}</p>
+
+<p><b>Date:</b> {{ item[6] }}</p>
+
+<!-- STATUS + BUTTON -->
+{% if item[5] == "Claimed" %}
+
+<span class="status Claimed">Claimed</span>
+
+{% else %}
+
+<span class="status {{ item[5] }}">{{ item[5] }}</span>
+
+<br>
+
+<a href="{{ url_for('claim_item', id=item[0]) }}">Claim</a>
+
+{% endif %}
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>
